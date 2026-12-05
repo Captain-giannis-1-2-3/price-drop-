@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Price-Drop — Παρακολούθησε τις αγορές σου και ανακάλυψε πιθανές επιστροφές διαφοράς τιμής.">
+  <title>Price-Drop | Μην χάνεις τη διαφορά</title>
+  <style>
+    :root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#253148;--text:#f4f7ff;--muted:#9ba8bd;--purple:#8b5cf6;--cyan:#36d6c3;--green:#42d392;--red:#ff7b88}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#24204c 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#090d18df;backdrop-filter:blur(16px);z-index:5}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#4f46e5);display:grid;place-items:center;box-shadow:0 8px 24px #7654e955}.logo svg{width:21px}
+    .navlinks{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(135deg,#9b72ff,#6d4ce8);color:white;font-weight:750;cursor:pointer;box-shadow:0 8px 22px #8056f044;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}.btn.small{padding:9px 13px;font-size:13px}
+    .hero{padding:78px 0 52px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #8b5cf64d;background:#8b5cf614;border-radius:999px;color:#c9b8ff;font-size:12px;font-weight:750}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(39px,6vw,65px);line-height:1.04;letter-spacing:-2.7px;margin:20px 0}.gradient{background:linear-gradient(90deg,#c7b5ff,#7ddfd5);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:17px;max-width:540px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 18px}.tiny{color:#8290a8;font-size:12px}
+    .mock{background:linear-gradient(145deg,#172238,#101827);border:1px solid #34415b;border-radius:23px;padding:19px;box-shadow:0 25px 90px #0008;transform:rotate(1deg)}.mocktop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.mocktitle{font-weight:750}.pill{font-size:11px;padding:5px 9px;border-radius:99px;color:#83e5c1;background:#42d39218;border:1px solid #42d39238}.balance{background:linear-gradient(120deg,#6e4be4,#3d64b7);padding:19px;border-radius:17px}.balance small{color:#e0d8ff}.amount{font-size:34px;font-weight:850;letter-spacing:-1px;margin:4px 0}.balance p{font-size:12px;color:#e3ddff;margin:0}.mockrow{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid #ffffff10}.mockrow:last-child{border:0}.product{display:flex;align-items:center;gap:11px}.producticon{width:39px;height:39px;border-radius:12px;background:#ffffff0d;display:grid;place-items:center;font-size:19px}.muted{color:var(--muted)}.drop{color:var(--green);font-weight:800;font-size:13px}
+    section{padding:48px 0}.sectionhead{text-align:center;max-width:650px;margin:0 auto 28px}.sectionhead h2{font-size:30px;letter-spacing:-1px;margin:0 0 8px}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#141e30,#101725);border:1px solid var(--line);border-radius:17px;padding:21px}.cardicon{width:42px;height:42px;border-radius:13px;background:#8b5cf61c;display:grid;place-items:center;font-size:20px;margin-bottom:13px}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+    .workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.panel{background:#111a2a;border:1px solid var(--line);border-radius:18px;padding:22px}.panel h3{margin:0 0 5px}.panel .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+    label{display:block;color:#c7d0df;font-size:12px;font-weight:700;margin:13px 0 6px}input,select{width:100%;background:#0b1220;border:1px solid #2b3850;border-radius:10px;padding:12px;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}input[type=file]{padding:10px;font-size:12px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{width:100%;margin-top:15px}.notice{font-size:11px;color:#8290a8;margin-top:12px;line-height:1.5}.status{margin-top:13px;padding:11px 12px;border-radius:10px;background:#42d39214;border:1px solid #42d39238;color:#9ce9c7;font-size:12px;display:none}
+    .tracked{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff10}.tracked:last-child{border:0}.trackname{font-weight:700;font-size:13px}.trackmeta{font-size:11px;color:var(--muted)}.trackprice{text-align:right;font-weight:800;font-size:13px}.empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:16px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.num{font-size:12px;color:#bba8ff;font-weight:850}.step b{display:block;margin:7px 0 4px}.step span{font-size:12px;color:var(--muted)}
+    footer{border-top:1px solid #ffffff12;padding:25px 0;color:#8290a8;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:52px;gap:28px}.mock{transform:none}.grid{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}h1{letter-spacing:-1.7px}}
+    @media(max-width:430px){.wrap{width:min(100% - 26px,1120px)}.hero{padding-top:40px}.steps{grid-template-columns:1fr 1fr}.formrow{grid-template-columns:1fr}.sectionhead h2{font-size:26px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15l-2 12H6L4 7Z"/><path d="M8 7a4 4 0 0 1 8 0M9 12l2 2 4-4"/></svg></span>Price-Drop</a>
+  <nav class="navlinks"><a href="#how">Πώς λειτουργεί</a><a href="#features">Λειτουργίες</a><a href="#demo">Δοκίμασέ το</a></nav>
+  <a class="btn small" href="#demo">Ξεκίνα δωρεάν</a>
+</div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> ΕΞΥΠΝΗ ΠΑΡΑΚΟΛΟΥΘΗΣΗ ΑΓΟΡΩΝ</span>
+      <h1>Έπεσε η τιμή;<br><span class="gradient">Διεκδίκησε τη διαφορά.</span></h1>
+      <p class="lead">Το Price-Drop σε βοηθά να παρακολουθείς τις αγορές σου μετά την αγορά και να εντοπίζεις πιθανές ευκαιρίες επιστροφής χρημάτων.</p>
+      <div class="hero-actions"><a class="btn" href="#demo">Παρακολούθησε αγορά <span>→</span></a><a class="btn secondary" href="#how">Μάθε πώς λειτουργεί</a></div>
+      <p class="tiny">Χωρίς υπόσχεση επιστροφής: η δυνατότητα εξαρτάται από την πολιτική κάθε καταστήματος.</p>
+    </div>
+    <div class="mock" aria-label="Ενδεικτική οθόνη εφαρμογής">
+      <div class="mocktop"><span class="mocktitle">Η εξοικονόμησή σου</span><span class="pill">● Demo</span></div>
+      <div class="balance"><small>Πιθανή διαφορά τιμής</small><div class="amount">€24,00</div><p>Ενδεικτικό παράδειγμα — όχι πραγματική επιστροφή</p></div>
+      <div class="mockrow"><div class="product"><div class="producticon">👟</div><div><div class="trackname">Αθλητικά παπούτσια</div><div class="trackmeta">Παρακολούθηση τιμής</div></div></div><div class="drop">−12%</div></div>
+      <div class="mockrow"><div class="product"><div class="producticon">🎧</div><div><div class="trackname">Ασύρματα ακουστικά</div><div class="trackmeta">Έλεγχος πολιτικής</div></div></div><div class="drop">−8%</div></div>
+      <div class="mockrow"><div class="product"><div class="producticon">⌚</div><div><div class="trackname">Smartwatch</div><div class="trackmeta">Χωρίς μεταβολή</div></div></div><div class="muted">—</div></div>
+    </div>
+  </div>
+
+  <section id="features"><div class="wrap">
+    <div class="sectionhead"><h2>Οι αγορές σου. Υπό έλεγχο.</h2><p>Ένα σημείο για να οργανώνεις τις αγορές σου και να ελέγχεις αν υπάρχει δυνατότητα διεκδίκησης διαφοράς.</p></div>
+    <div class="grid">
+      <article class="card"><div class="cardicon">🧾</div><h3>Καταχώριση απόδειξης</h3><p>Πρόσθεσε τα στοιχεία της αγοράς και κράτησε συγκεντρωμένες τις αποδείξεις σου.</p></article>
+      <article class="card"><div class="cardicon">📉</div><h3>Παρακολούθηση τιμής</h3><p>Οργάνωσε προϊόντα που θέλεις να ελέγχεις για πιθανή πτώση τιμής.</p></article>
+      <article class="card"><div class="cardicon">✉️</div><h3>Βοήθεια διεκδίκησης</h3><p>Ετοίμασε μήνυμα προς το κατάστημα, αφού ελέγξεις τους όρους επιστροφής.</p></article>
+    </div>
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <div class="sectionhead"><h2>Πώς λειτουργεί</h2><p>Απλά βήματα, με τον έλεγχο πάντα στα χέρια σου.</p></div>
+    <div class="steps">
+      <div class="step"><div class="num">01 / ΑΓΟΡΑ</div><b>Πρόσθεσε προϊόν</b><span>Συμπλήρωσε προϊόν, κατάστημα και τιμή.</span></div>
+      <div class="step"><div class="num">02 / ΕΛΕΓΧΟΣ</div><b>Καταγραφή</b><span>Οργάνωσε την αγορά και την περίοδο παρακολούθησης.</span></div>
+      <div class="step"><div class="num">03 / ΠΤΩΣΗ</div><b>Εντόπισε διαφορά</b><span>Έλεγξε αν η τιμή έχει μειωθεί και αν ισχύει price adjustment.</span></div>
+      <div class="step"><div class="num">04 / ΑΙΤΗΜΑ</div><b>Επικοινώνησε</b><span>Στείλε αίτημα στο κατάστημα, εφόσον το επιτρέπει η πολιτική του.</span></div>
+    </div>
+  </div></section>
+
+  <section id="demo"><div class="wrap">
+    <div class="sectionhead"><h2>Δοκίμασε την πρώτη έκδοση</h2><p>Η παρακάτω δοκιμή λειτουργεί τοπικά στη συσκευή σου. Δεν ανεβάζει ούτε αποθηκεύει αποδείξεις σε server.</p></div>
+    <div class="workspace">
+      <div class="panel">
+        <h3>＋ Πρόσθεσε αγορά</h3><p class="sub">Συμπλήρωσε τα βασικά στοιχεία του προϊόντος.</p>
+        <form id="purchaseForm">
+          <label for="item">Προϊόν</label><input id="item" required maxlength="70" placeholder="π.χ. Αθλητικά παπούτσια">
+          <div class="formrow"><div><label for="store">Κατάστημα</label><input id="store" required maxlength="50" placeholder="π.χ. Κατάστημα Α"></div><div><label for="price">Τιμή αγοράς (€)</label><input id="price" type="number" min="0.01" step="0.01" required placeholder="100"></div></div>
+          <div class="formrow"><div><label for="date">Ημερομηνία αγοράς</label><input id="date" type="date" required></div><div><label for="days">Περίοδος ελέγχου</label><select id="days"><option value="14">14 ημέρες</option><option value="30" selected>30 ημέρες</option></select></div></div>
+          <label for="receipt">Απόδειξη (προαιρετικά, μόνο προεπισκόπηση)</label><input id="receipt" type="file" accept="image/*,.pdf">
+          <button class="btn full" type="submit">Προσθήκη στη λίστα</button>
+          <div class="status" id="formStatus" role="status"></div>
+          <p class="notice">Μην ανεβάζεις αποδείξεις με ευαίσθητα στοιχεία σε αυτή τη δοκιμαστική έκδοση. Το αρχείο δεν αποστέλλεται πουθενά.</p>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Οι αγορές μου</h3><p class="sub">Παραδείγματα που προσθέτεις σε αυτή τη συσκευή.</p>
+        <div id="purchaseList"><div class="empty">Δεν έχεις προσθέσει ακόμη κάποια αγορά.<br>Συμπλήρωσε τη φόρμα για να ξεκινήσεις.</div></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Price-Drop. Με επιφύλαξη όρων καταστημάτων.</span><span>Πρώτη δοκιμαστική έκδοση · Δεν εκτελεί πραγματικό price tracking.</span></div></footer>
+<script>
+  const form=document.getElementById('purchaseForm'), list=document.getElementById('purchaseList'), statusBox=document.getElementById('formStatus');
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('date').value=new Date().toISOString().slice(0,10);
+  let purchases=[];
+  function render(){
+    if(!purchases.length){list.innerHTML='<div class="empty">Δεν έχεις προσθέσει ακόμη κάποια αγορά.<br>Συμπλήρωσε τη φόρμα για να ξεκινήσεις.</div>';return;}
+    list.innerHTML=purchases.map(p=>`<div class="tracked"><div><div class="trackname">${escapeHtml(p.item)}</div><div class="trackmeta">${escapeHtml(p.store)} · ${p.days} ημέρες · ${p.date}</div></div><div class="trackprice">€${p.price.toFixed(2)}<div class="trackmeta">Τιμή αγοράς</div></div></div>`).join('');
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const item=document.getElementById('item').value.trim(),store=document.getElementById('store').value.trim(),price=Number(document.getElementById('price').value),date=document.getElementById('date').value,days=Number(document.getElementById('days').value),file=document.getElementById('receipt').files[0];
+    if(!item||!store||!date||!Number.isFinite(price)||price<=0)return;
+    purchases.unshift({item,store,price,date,days});
+    render();form.reset();document.getElementById('date').value=new Date().toISOString().slice(0,10);
+    statusBox.style.display='block';statusBox.textContent='Η αγορά προστέθηκε στη δοκιμαστική λίστα.'+(file?' Το αρχείο απόδειξης δεν αποθηκεύτηκε.':'');
+    document.getElementById('receipt').value='';
+  });
+</script>
+</body>
+</html>
